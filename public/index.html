@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Kid VN - Rèn luyện kỹ năng mỗi ngày</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Phone Mockup Container (Centers a virtual phone on desktop, full screens on real mobile) -->
+  <div class="phone-container">
+    <div class="phone-mockup">
+      
+      <!-- Top Speaker/Notch -->
+      <div class="phone-notch"></div>
+
+      <!-- Phone Status Bar -->
+      <div class="phone-status-bar">
+        <span class="phone-time">9:41</span>
+        <div class="phone-status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- Phone Screen Scrollable Area -->
+      <div class="phone-screen-content">
+        
+        <!-- Global Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- ==========================================
+             1. SINGLE SCREEN ONBOARDING LANDING PAGE (View: landing-page)
+             ========================================== -->
+        <section id="landing-page" class="landing-page">
+          <header class="landing-header">
+            <div class="logo">
+              <!-- Cute Fox head logo SVG -->
+              <svg class="logo-fox-head" viewBox="0 0 100 100" width="34" height="34">
+                <polygon points="30,40 15,10 45,28" fill="#ff6b00" />
+                <polygon points="32,37 22,17 42,28" fill="#ffffff" />
+                <polygon points="70,40 85,10 55,28" fill="#ff6b00" />
+                <polygon points="68,37 78,17 58,28" fill="#ffffff" />
+                <path d="M20,50 Q50,78 80,50 Q85,40 75,30 Q50,42 25,30 Q15,40 20,50 Z" fill="#ff6b00" />
+                <ellipse cx="50" cy="58" rx="8" ry="6" fill="#ffffff" />
+                <polygon points="47,55 53,55 50,59" fill="#2b1f17" />
+                <circle cx="36" cy="45" r="5" fill="#2b1f17" />
+                <circle cx="64" cy="45" r="5" fill="#2b1f17" />
+                <circle cx="36" cy="45" r="9" stroke="#2b1f17" stroke-width="1.5" fill="none" />
+                <circle cx="64" cy="45" r="9" stroke="#2b1f17" stroke-width="1.5" fill="none" />
+                <line x1="45" y1="45" x2="55" y2="45" stroke="#2b1f17" stroke-width="1.5" />
+              </svg>
+              <span>Smart Kid VN</span>
+            </div>
+          </header>
+
+          <main class="landing-main-layout">
+            <!-- Fox Mascot Greeting Badge -->
+            <div class="hero-mascot-row">
+              <svg class="mascot-fox-full" viewBox="0 0 160 160" width="90" height="90">
+                <path d="M45 135 Q80 110 115 135 Z" fill="#ffffff" stroke="#ff6b00" stroke-width="4" />
+                <polygon points="80,120 83,125 89,126 85,130 86,135 80,132 74,135 75,130 71,126 77,125" fill="#ff5c00" />
+                <rect x="105" y="105" width="22" height="32" rx="3" fill="#ff5c00" transform="rotate(10 117 122)" />
+                <rect x="110" y="108" width="5" height="26" fill="#ffd8a8" transform="rotate(10 117 122)" />
+                <text x="111" y="125" font-family="'Fredoka'" font-size="8" fill="white" font-weight="bold" transform="rotate(10 117 122)">A</text>
+                <circle cx="35" cy="115" r="10" fill="#ff6b00" />
+                <path d="M28 110 Q22 92 32 88 Q42 92 38 110" fill="#ff6b00" />
+                <path d="M125 135 Q150 115 138 88 Q120 98 125 135" fill="#ff6b00" />
+                <path d="M138 88 Q140 84 144 90 Q140 96 138 88" fill="#ffffff" />
+                <polygon points="40,65 20,20 60,45" fill="#ff6b00" />
+                <polygon points="43,60 28,27 55,46" fill="#ffffff" />
+                <polygon points="120,65 140,20 100,45" fill="#ff6b00" />
+                <polygon points="117,60 132,27 105,46" fill="#ffffff" />
+                <path d="M30 75 Q80 115 130 75 Q135 60 125 45 Q80 65 35 45 Q25 60 30 75 Z" fill="#ff6b00" />
+                <path d="M30 75 Q55 90 70 85 Q55 60 35 45 Z" fill="#ffffff" />
+                <path d="M130 75 Q105 90 90 85 Q105 60 125 45 Z" fill="#ffffff" />
+                <ellipse cx="80" cy="85" rx="14" ry="10" fill="#ffffff" />
+                <polygon points="76,81 84,81 80,86" fill="#2b1f17" />
+                <path d="M75 87 Q80 92 85 87" stroke="#2b1f17" stroke-width="2" fill="none" stroke-linecap="round" />
+                <circle cx="56" cy="65" r="7" fill="#2b1f17" />
+                <circle cx="58" cy="63" r="2.5" fill="#ffffff" />
+                <circle cx="104" cy="65" r="7" fill="#2b1f17" />
+                <circle cx="102" cy="63" r="2.5" fill="#ffffff" />
+                <circle cx="56" cy="65" r="13" stroke="#2b1f17" stroke-width="2.5" fill="none" />
+                <circle cx="104" cy="65" r="13" stroke="#2b1f17" stroke-width="2.5" fill="none" />
+                <line x1="70" y1="65" x2="90" y2="65" stroke="#2b1f17" stroke-width="2.5" />
+              </svg>
+              <div class="mascot-speech-small">
+                <p><strong>Cáo Mầm:</strong> Con đã sẵn sàng rèn thói quen chưa?</p>
+              </div>
+            </div>
+
+            <!-- Welcome Text -->
+            <div class="welcome-text-block">
+              <h2>Chào mừng đến với Smart Kid VN! ⭐</h2>
+              <p>Đồng hành cùng bé mỗi ngày với những nhiệm vụ thú vị, giúp bé xây dựng thói quen tốt và phát triển kỹ năng toàn diện.</p>
+            </div>
+
+            <!-- Role Selector Section -->
+            <div class="role-selection-section">
+              <p class="role-question"><i class="fa-solid fa-circle-question"></i> Bạn sử dụng ứng dụng với vai trò nào?</p>
+              
+              <div class="features-grid">
+                <!-- Parent Card -->
+                <div class="feature-card" id="card-role-parent" onclick="selectRoleOnLanding('parent')">
+                  <div class="role-avatar-circle bg-light-orange">
+                    <i class="fa-solid fa-people-roof icon-orange"></i>
+                  </div>
+                  <h4 class="role-card-title text-orange">Phụ huynh</h4>
+                  <p class="role-card-desc">Đồng hành cùng con</p>
+                  <ul class="role-bullets">
+                    <li><i class="fa-solid fa-check"></i> Theo dõi học tập</li>
+                    <li><i class="fa-solid fa-check"></i> Giao việc nhỏ</li>
+                    <li><i class="fa-solid fa-check"></i> Xem báo cáo AI</li>
+                  </ul>
+                  <div class="selection-check-badge"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+
+                <!-- Kid Card (Highlighted by default) -->
+                <div class="feature-card" id="card-role-kid" onclick="selectRoleOnLanding('kid')">
+                  <div class="role-avatar-circle bg-light-yellow">
+                    <i class="fa-solid fa-face-laugh-beam icon-yellow"></i>
+                  </div>
+                  <h4 class="role-card-title text-yellow-dark">Trẻ em</h4>
+                  <p class="role-card-desc">Rèn luyện mỗi ngày</p>
+                  <ul class="role-bullets">
+                    <li><i class="fa-solid fa-check"></i> Làm quest vui</li>
+                    <li><i class="fa-solid fa-check"></i> Tích điểm đổi quà</li>
+                    <li><i class="fa-solid fa-check"></i> Mascot Cáo bạn</li>
+                  </ul>
+                  <div class="selection-check-badge"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+
+                <!-- Teacher Card -->
+                <div class="feature-card" id="card-role-teacher" onclick="selectRoleOnLanding('teacher')">
+                  <div class="role-avatar-circle bg-light-green">
+                    <i class="fa-solid fa-apple-whole icon-green"></i>
+                  </div>
+                  <h4 class="role-card-title text-green-dark">Giáo viên</h4>
+                  <p class="role-card-desc">Quản lý lớp học</p>
+                  <ul class="role-bullets">
+                    <li><i class="fa-solid fa-check"></i> Giao bài tập</li>
+                    <li><i class="fa-solid fa-check"></i> Cộng sao học tập</li>
+                    <li><i class="fa-solid fa-check"></i> Gửi nhận xét</li>
+                  </ul>
+                  <div class="selection-check-badge"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <!-- Onboarding Footer -->
+          <footer class="landing-footer-fixed">
+            <button class="btn btn-primary btn-block" onclick="startSelectedRoleOnLanding()">Bắt đầu <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-outline btn-block mt-8" onclick="showAuthModal()">Đăng nhập / Đăng ký</button>
+            <p class="security-note"><i class="fa-solid fa-shield-halved"></i> An toàn – Bảo mật – Phù hợp cho trẻ em Việt Nam</p>
+          </footer>
+        </section>
+
+        <!-- ==========================================
+             2. DYNAMIC AUTH MODAL (LOGIN & REGISTER)
+             ========================================== -->
+        <div id="auth-modal" class="modal-overlay hidden">
+          <div class="modal-content glass-card">
+            <button class="close-modal-btn" onclick="hideAuthModal()">&times;</button>
+            
+            <!-- Auth Form Toggles -->
+            <div class="auth-tabs" style="display:flex; justify-content:space-around; margin-bottom: 15px; border-bottom: 2px solid var(--border-color); padding-bottom:8px;">
+              <span id="tab-login-btn" class="auth-tab-title active" onclick="switchAuthTab('login')" style="cursor:pointer; font-weight:800; font-size:1.1rem;">Đăng nhập</span>
+              <span id="tab-register-btn" class="auth-tab-title" onclick="switchAuthTab('register')" style="cursor:pointer; font-weight:800; font-size:1.1rem; color:var(--text-muted);">Đăng ký</span>
+            </div>
+            
+            <!-- 2.1 Login Form -->
+            <form id="login-form" onsubmit="handleFormLogin(event)">
+              <div class="form-group">
+                <input type="text" id="username-input" class="form-control" placeholder="Tên đăng nhập (ví dụ: parent_lan)" required>
+              </div>
+              <div class="form-group">
+                <input type="password" id="password-input" class="form-control" placeholder="Mật khẩu" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+            </form>
+
+            <!-- 2.2 Register Form (Hidden by default) -->
+            <form id="register-form" class="hidden" onsubmit="handleFormRegister(event)">
+              <div class="form-group">
+                <input type="text" id="reg-username" class="form-control" placeholder="Tên đăng nhập mới" required>
+              </div>
+              <div class="form-group">
+                <input type="password" id="reg-password" class="form-control" placeholder="Mật khẩu (từ 6 ký tự)" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="reg-email" class="form-control" placeholder="Địa chỉ email" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="reg-name" class="form-control" placeholder="Tên hiển thị (ví dụ: Bố Hải)" required>
+              </div>
+              <div class="form-group">
+                <label style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Vai trò tài khoản:</label>
+                <select id="reg-role" class="form-control" style="padding:8px 10px;">
+                  <option value="parent">Phụ huynh (Quản lý gia đình)</option>
+                  <option value="teacher">Giáo viên (Quản lý học đường)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Đăng ký tài khoản</button>
+            </form>
+
+            <div class="divider"><span>Đăng nhập nhanh demo</span></div>
+            <div class="role-selector-container-small">
+              <button class="btn btn-sm btn-outline" onclick="quickLogin('parent_lan', '123456')" style="font-size: 0.8rem; padding: 6px 10px;">Mẹ Lan</button>
+              <button class="btn btn-sm btn-outline" onclick="quickLoginKid('Minh')" style="font-size: 0.8rem; padding: 6px 10px;">Bé Minh</button>
+              <button class="btn btn-sm btn-outline" onclick="quickLogin('teacher_nam', '123456')" style="font-size: 0.8rem; padding: 6px 10px;">Thầy Nam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             2.3 PARENT ONBOARDING WIZARD MODAL (Interactive child setup)
+             ========================================== -->
+        <div id="parent-onboarding-modal" class="modal-overlay hidden">
+          <div class="modal-content glass-card">
+            <h3 class="text-center text-orange" style="font-size: 1.2rem; margin-bottom: 5px;"><i class="fa-solid fa-wand-magic-sparkles"></i> Thiết lập ban đầu</h3>
+            <p class="text-center" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:15px;" id="onboarding-step-indicator">Bước 1 trên 2: Tạo hồ sơ cho con</p>
+            
+            <div class="onboarding-progress-indicator" style="height:6px; background:var(--border-color); border-radius:10px; margin-bottom:15px; overflow:hidden;">
+              <div id="onboarding-progress-bar" style="width:50%; height:100%; background:var(--primary); transition:var(--transition-smooth);"></div>
+            </div>
+
+            <!-- Onboarding Step 1: Create child details -->
+            <div id="onboarding-step-1" class="onboarding-step-pane">
+              <div class="form-group">
+                <input type="text" id="wizard-child-name" class="form-control" placeholder="Tên của bé (ví dụ: Minh)" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-6">
+                  <input type="number" id="wizard-child-age" class="form-control" placeholder="Tuổi con (e.g. 8)" required>
+                </div>
+                <div class="form-group col-6">
+                  <select id="wizard-child-gender" class="form-control" style="padding:10px;">
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <input type="text" id="wizard-child-pin" class="form-control" placeholder="Mã PIN 4 số của con (ví dụ: 1234)" maxLength="4" required>
+              </div>
+              <div class="form-group">
+                <label style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Mascot đồng hành của con:</label>
+                <select id="wizard-child-mascot" class="form-control" style="padding:10px;">
+                  <option value="Cáo Mầm">🦊 Cáo Mầm (Vui vẻ, kiên trì)</option>
+                  <option value="Mầm Rồng">🐲 Mầm Rồng (Mạnh mẽ, sáng tạo)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-block mt-10" onclick="wizardGoToStep2()">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Onboarding Step 2: Goal selection -->
+            <div id="onboarding-step-2" class="onboarding-step-pane hidden">
+              <div class="form-group">
+                <label style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Tên mục tiêu phấn đấu của con:</label>
+                <input type="text" id="wizard-target-reward-title" class="form-control" placeholder="Mục tiêu lớn của con (ví dụ: Xe Lego City)" required>
+              </div>
+              <div class="form-group">
+                <label style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Số điểm nỗ lực cần tích lũy để đạt quà:</label>
+                <input type="number" id="wizard-target-reward-points" class="form-control" value="300" required>
+              </div>
+              <div class="form-row mt-15">
+                <div class="col-6">
+                  <button class="btn btn-outline btn-block" onclick="wizardGoToStep1()" style="padding:8px;"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                </div>
+                <div class="col-6">
+                  <button class="btn btn-primary btn-block" onclick="submitWizardOnboarding()" style="padding:8px;"><i class="fa-solid fa-check"></i> Hoàn thành</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             3. APPLICATION AREA (Visible after login)
+             ========================================== -->
+        <div id="app-area" class="app-area hidden">
+          <!-- Main Application Header -->
+          <header class="app-header">
+            <div class="logo" onclick="logout()">
+              <svg class="logo-fox-head" viewBox="0 0 100 100" width="30" height="30">
+                <polygon points="30,40 15,10 45,28" fill="#ff6b00" />
+                <polygon points="32,37 22,17 42,28" fill="#ffffff" />
+                <polygon points="70,40 85,10 55,28" fill="#ff6b00" />
+                <polygon points="68,37 78,17 58,28" fill="#ffffff" />
+                <path d="M20,50 Q50,78 80,50 Q85,40 75,30 Q50,42 25,30 Q15,40 20,50 Z" fill="#ff6b00" />
+                <ellipse cx="50" cy="58" rx="8" ry="6" fill="#ffffff" />
+                <polygon points="47,55 53,55 50,59" fill="#2b1f17" />
+                <circle cx="36" cy="45" r="5" fill="#2b1f17" />
+                <circle cx="64" cy="45" r="5" fill="#2b1f17" />
+                <circle cx="36" cy="45" r="9" stroke="#2b1f17" stroke-width="1.5" fill="none" />
+                <circle cx="64" cy="45" r="9" stroke="#2b1f17" stroke-width="1.5" fill="none" />
+                <line x1="45" y1="45" x2="55" y2="45" stroke="#2b1f17" stroke-width="1.5" />
+              </svg>
+              <span style="font-size: 1.15rem;">Smart Kid VN</span>
+            </div>
+            <div class="header-user-info" style="display:flex; align-items:center; gap:8px;">
+              <!-- Switch to Kid Mode kiosk lock trigger -->
+              <button id="header-switch-to-kid-btn" class="btn btn-sm btn-outline" onclick="switchToKidModeKiosk()" style="padding:4px 8px; font-size:0.75rem;"><i class="fa-solid fa-child"></i> Chế độ con</button>
+              <button class="btn-icon" onclick="logout()" title="Đăng xuất" style="width:32px; height:32px;"><i class="fa-solid fa-right-from-bracket" style="font-size: 0.9rem;"></i></button>
+            </div>
+          </header>
+
+          <!-- ==========================================
+               3.1 PARENT WORKSPACE
+               ========================================== -->
+          <div id="workspace-parent" class="workspace-pane hidden">
+            <!-- Active Child Quick Card -->
+            <div class="parent-child-panel" style="flex-direction:column; align-items:stretch; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="child-profile-mini">
+                  <i class="fa-solid fa-face-smile-beam child-icon-avatar"></i>
+                  <div>
+                    <h4 id="parent-child-name" style="font-size: 0.95rem;">Bé Minh</h4>
+                    <p id="parent-child-age" style="font-size: 0.75rem; color: var(--text-secondary);">8 tuổi - Gói Plus</p>
+                  </div>
+                </div>
+                <div class="points-badge" style="padding: 6px 12px; font-size: 0.85rem;">
+                  <i class="fa-solid fa-coins text-gold"></i> <span id="parent-child-points">185</span> điểm
+                </div>
+              </div>
+              <!-- Student Link Code details -->
+              <div style="font-size: 0.75rem; color: var(--text-secondary); background: white; border-radius: 8px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; border: 1.5px dashed var(--border-color);">
+                <span>Mã liên kết lớp học: <strong id="parent-child-link-code" style="color:var(--primary); font-family:var(--font-display);">MINH-1234</strong></span>
+                <button onclick="copyParentLinkCode()" style="background:transparent; color:var(--primary); font-weight:bold; font-size:0.75rem; display:flex; align-items:center; gap:3px;"><i class="fa-regular fa-copy"></i> Sao chép</button>
+              </div>
+            </div>
+
+            <!-- Tab Panels Content -->
+            <main class="workspace-content">
+              <!-- Tab 1: Quests -->
+              <section id="tab-parent-quests" class="parent-tab-content">
+                <div class="card-header-flex mt-10">
+                  <h3 class="card-title" style="font-size: 1.1rem;">Duyệt việc con làm</h3>
+                  <span class="badge bg-purple" id="pending-quest-count">0</span>
+                </div>
+                <div id="pending-quests-list" class="quests-grid"></div>
+
+                <div class="card-header-flex mt-20">
+                  <h3 class="card-title" style="font-size: 1.1rem;">Nhiệm vụ hôm nay</h3>
+                  <button class="btn btn-sm btn-primary" onclick="openAssignQuestModal()"><i class="fa-solid fa-plus"></i> Giao việc</button>
+                </div>
+                <div id="assigned-quests-list" class="quests-grid"></div>
+              </section>
+
+              <!-- Tab 2: Reward Mall -->
+              <section id="tab-parent-rewards" class="parent-tab-content hidden">
+                <div class="card-header-flex mt-10">
+                  <h3 class="card-title" style="font-size: 1.1rem;">Yêu cầu nhận quà</h3>
+                </div>
+                <div id="pending-rewards-list" class="rewards-grid"></div>
+
+                <div class="card-header-flex mt-20">
+                  <h3 class="card-title" style="font-size: 1.1rem;">Cửa hàng phần thưởng</h3>
+                  <button class="btn btn-sm btn-primary" onclick="openCreateRewardModal()"><i class="fa-solid fa-plus"></i> Thêm quà</button>
+                </div>
+                <div id="rewards-list" class="rewards-grid"></div>
+              </section>
+
+              <!-- Tab 3: Reports & AI Suggestions -->
+              <section id="tab-parent-reports" class="parent-tab-content hidden">
+                <div class="section-card report-card-main mt-10" style="padding:15px; border-radius: var(--radius-sm);">
+                  <h4 class="card-title" style="font-size: 1rem;">Biểu đồ nỗ lực tuần này</h4>
+                  <div class="chart-container" style="height:170px;">
+                    <canvas id="weeklyReportChart"></canvas>
+                  </div>
+                  <div class="report-stats-brief mt-10">
+                    <div class="stat-box" style="padding: 8px 4px;">
+                      <div class="stat-val" style="font-size: 1.25rem;" id="report-assigned-count">4</div>
+                      <div class="stat-lbl" style="font-size: 0.7rem;">Đã giao</div>
+                    </div>
+                    <div class="stat-box" style="padding: 8px 4px;">
+                      <div class="stat-val" style="font-size: 1.25rem;" id="report-completed-count">3</div>
+                      <div class="stat-lbl" style="font-size: 0.7rem;">Xong</div>
+                    </div>
+                    <div class="stat-box" style="padding: 8px 4px;">
+                      <div class="stat-val" style="font-size: 1.25rem;" id="report-completion-rate">75%</div>
+                      <div class="stat-lbl" style="font-size: 0.7rem;">Đạt</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- AI Coaching Panel -->
+                <div class="section-card ai-coaching-card mt-15" style="padding:15px; border-radius: var(--radius-sm);">
+                  <div class="ai-header">
+                    <i class="fa-solid fa-robot ai-logo" style="font-size: 1.8rem;"></i>
+                    <h4 style="font-size: 0.95rem;">Smart Kid VN AI Coaching</h4>
+                  </div>
+                  
+                  <div class="ai-box bg-purple-tint mt-10" style="padding:10px;">
+                    <div class="ai-box-title" style="font-size:0.85rem;"><i class="fa-solid fa-circle-check text-success"></i> Điểm mạnh</div>
+                    <p id="ai-strength-text" style="font-size: 0.8rem; line-height: 1.35;">...</p>
+                  </div>
+
+                  <div class="ai-box bg-orange-tint mt-10" style="padding:10px;">
+                    <div class="ai-box-title" style="font-size:0.85rem;"><i class="fa-solid fa-triangle-exclamation text-warning"></i> Cần hỗ trợ</div>
+                    <p id="ai-weakness-text" style="font-size: 0.8rem; line-height: 1.35;">...</p>
+                  </div>
+
+                  <div class="ai-box bg-blue-tint mt-10" style="padding:10px;">
+                    <div class="ai-box-title" style="font-size:0.85rem;"><i class="fa-solid fa-lightbulb text-info"></i> Lời khuyên AI</div>
+                    <p id="ai-suggestions-text" style="font-size: 0.8rem; line-height: 1.35;">...</p>
+                  </div>
+                </div>
+              </section>
+            </main>
+
+            <!-- Parent Bottom Navigation Tab Bar -->
+            <div class="parent-bottom-nav">
+              <button class="bottom-nav-item active" id="btn-tab-parent-quests" onclick="switchTabParent('quests')"><i class="fa-solid fa-list-check"></i><span>Việc làm</span></button>
+              <button class="bottom-nav-item" id="btn-tab-parent-rewards" onclick="switchTabParent('rewards')"><i class="fa-solid fa-gifts"></i><span>Cửa hàng</span></button>
+              <button class="bottom-nav-item" id="btn-tab-parent-reports" onclick="switchTabParent('reports')"><i class="fa-solid fa-chart-line"></i><span>Báo cáo</span></button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               3.2 KID WORKSPACE (KID MODE)
+               ========================================== -->
+          <div id="workspace-kid" class="workspace-pane hidden">
+            <!-- Kid PIN Shield Overlay -->
+            <div id="kid-pin-shield" class="pin-shield">
+              <div class="pin-box">
+                <i class="fa-solid fa-key shield-icon"></i>
+                <h3 style="font-size: 1.2rem;">Mã PIN của bé</h3>
+                <p style="font-size: 0.85rem;">Nhập mã để đăng nhập (Mặc định: 1234)</p>
+                <div class="pin-display">
+                  <span id="pin-dot-1" class="pin-dot"></span>
+                  <span id="pin-dot-2" class="pin-dot"></span>
+                  <span id="pin-dot-3" class="pin-dot"></span>
+                  <span id="pin-dot-4" class="pin-dot"></span>
+                </div>
+                <div class="pin-pad">
+                  <button class="pin-btn" onclick="pressPin('1')">1</button>
+                  <button class="pin-btn" onclick="pressPin('2')">2</button>
+                  <button class="pin-btn" onclick="pressPin('3')">3</button>
+                  <button class="pin-btn" onclick="pressPin('4')">4</button>
+                  <button class="pin-btn" onclick="pressPin('5')">5</button>
+                  <button class="pin-btn" onclick="pressPin('6')">6</button>
+                  <button class="pin-btn" onclick="pressPin('7')">7</button>
+                  <button class="pin-btn" onclick="pressPin('8')">8</button>
+                  <button class="pin-btn" onclick="pressPin('9')">9</button>
+                  <button class="pin-btn text-red" onclick="clearPin()">C</button>
+                  <button class="pin-btn" onclick="pressPin('0')">0</button>
+                  <button class="pin-btn text-green" onclick="submitPin()"><i class="fa-solid fa-check"></i></button>
+                </div>
+                <button class="btn btn-sm btn-outline btn-block mt-10" onclick="logout()">Thoát ra ngoài</button>
+              </div>
+            </div>
+
+            <!-- Kid Dash Layout -->
+            <div id="kid-dashboard-view" class="kid-dashboard-view hidden">
+              <header class="kid-header">
+                <!-- Mascot Status Card -->
+                <div class="kid-mascot-card" style="padding:10px; gap:10px;">
+                  <svg class="kid-mascot-dragon-svg" viewBox="0 0 160 160" width="70" height="70">
+                    <path d="M45 135 Q80 110 115 135 Z" fill="#ffffff" stroke="#ff6b00" stroke-width="4" />
+                    <polygon points="80,120 83,125 89,126 85,130 86,135 80,132 74,135 75,130 71,126 77,125" fill="#ff5c00" />
+                    <rect x="105" y="105" width="20" height="30" rx="2" fill="#ff5c00" transform="rotate(10 117 122)" />
+                    <text x="110" y="123" font-family="'Fredoka'" font-size="8" fill="white" font-weight="bold" transform="rotate(10 117 122)">A</text>
+                    <circle cx="35" cy="115" r="9" fill="#ff6b00" />
+                    <path d="M28 110 Q22 92 32 88 Q42 92 38 110" fill="#ff6b00" />
+                    <path d="M125 135 Q150 115 138 88 Q120 98 125 135" fill="#ff6b00" />
+                    <path d="M138 88 Q140 84 144 90 Q140 96 138 88" fill="#ffffff" />
+                    <polygon points="40,65 20,20 60,45" fill="#ff6b00" />
+                    <polygon points="43,60 28,27 55,46" fill="#ffffff" />
+                    <polygon points="120,65 140,20 100,45" fill="#ff6b00" />
+                    <polygon points="117,60 132,27 105,46" fill="#ffffff" />
+                    <path d="M30 75 Q80 115 130 75 Q135 60 125 45 Q80 65 35 45 Q25 60 30 75 Z" fill="#ff6b00" />
+                    <path d="M30 75 Q55 90 70 85 Q55 60 35 45 Z" fill="#ffffff" />
+                    <path d="M130 75 Q105 90 90 85 Q105 60 125 45 Z" fill="#ffffff" />
+                    <ellipse cx="80" cy="85" rx="14" ry="10" fill="#ffffff" />
+                    <polygon points="76,81 84,81 80,86" fill="#2b1f17" />
+                    <path d="M75 87 Q80 92 85 87" stroke="#2b1f17" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <circle cx="56" cy="65" r="7" fill="#2b1f17" />
+                    <circle cx="58" cy="63" r="2.5" fill="#ffffff" />
+                    <circle cx="104" cy="65" r="7" fill="#2b1f17" />
+                    <circle cx="102" cy="63" r="2.5" fill="#ffffff" />
+                    <circle cx="56" cy="65" r="13" stroke="#2b1f17" stroke-width="2.5" fill="none" />
+                    <circle cx="104" cy="65" r="13" stroke="#2b1f17" stroke-width="2.5" fill="none" />
+                    <line x1="70" y1="65" x2="90" y2="65" stroke="#2b1f17" stroke-width="2.5" />
+                  </svg>
+                  <div class="mascot-speech" style="padding: 6px 10px;">
+                    <p id="mascot-speech-bubble" style="font-size: 0.85rem; line-height: 1.25;">Chào Minh! Cùng làm nhiệm vụ nhận Lego nhé!</p>
+                  </div>
+                </div>
+
+                <!-- Kid Stats Card -->
+                <div class="kid-points-card mt-10" style="padding:15px;">
+                  <div class="points-val" style="font-size: 1.8rem;">
+                    <i class="fa-solid fa-coins text-gold animate-bounce"></i> <span id="kid-points-total">185</span>
+                  </div>
+                  <div class="points-lbl" style="font-size: 0.75rem;">Điểm nỗ lực tích lũy</div>
+                  <div class="target-reward-progress-box mt-10">
+                    <div class="target-lbl" style="font-size: 0.75rem; margin-bottom: 2px;">Mục tiêu: <span id="kid-target-title">Xe Lego</span> (<span id="kid-target-points">300</span>đ)</div>
+                    <div class="progress-bar-bg" style="height:8px;">
+                      <div class="progress-bar-fill" id="kid-target-progress-fill" style="width: 61%"></div>
+                    </div>
+                    <div class="progress-percent" id="kid-target-progress-percent" style="font-size: 0.7rem; margin-top: 1px;">61%</div>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Kid Tab Buttons -->
+              <div class="kid-nav-tabs mt-10">
+                <button class="kid-tab-btn active" id="kid-tab-quests-btn" onclick="switchTabKid('quests')">Quest</button>
+                <button class="kid-tab-btn" id="kid-tab-shop-btn" onclick="switchTabKid('shop')">Đổi quà</button>
+                <button class="kid-tab-btn" id="kid-tab-badges-btn" onclick="switchTabKid('badges')">Huy hiệu</button>
+              </div>
+
+              <main class="kid-tab-container">
+                <!-- Tab Quests -->
+                <section id="tab-kid-quests" class="kid-content-tab">
+                  <div id="kid-quests-list" class="kid-quests-grid"></div>
+                </section>
+
+                <!-- Tab Shop -->
+                <section id="tab-kid-shop" class="kid-content-tab hidden">
+                  <div id="kid-shop-list" class="kid-quests-grid"></div>
+                </section>
+
+                <!-- Tab Badges -->
+                <section id="tab-kid-badges" class="kid-content-tab hidden">
+                  <div class="badges-showcase-grid mt-10">
+                    <div class="badge-item earned">
+                      <div class="badge-icon bg-gold-gradient" style="width:36px; height:36px; font-size:1.1rem; margin-bottom:6px;"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                      <h4 style="font-size:0.75rem;">Kỷ luật</h4>
+                    </div>
+                    <div class="badge-item earned">
+                      <div class="badge-icon bg-green-gradient" style="width:36px; height:36px; font-size:1.1rem; margin-bottom:6px;"><i class="fa-solid fa-house-chimney"></i></div>
+                      <h4 style="font-size:0.75rem;">Việc nhà</h4>
+                    </div>
+                    <div class="badge-item lock">
+                      <div class="badge-icon bg-gray-gradient" style="width:36px; height:36px; font-size:1.1rem; margin-bottom:6px;"><i class="fa-solid fa-piggy-bank"></i></div>
+                      <h4 style="font-size:0.75rem;">Tiết kiệm</h4>
+                    </div>
+                  </div>
+                </section>
+              </main>
+              
+              <!-- Exit Kiosk Mode Button -->
+              <button class="btn btn-outline btn-block btn-sm mt-10" onclick="triggerKioskExit()" style="border-color:var(--border-color); color:var(--text-secondary);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Thoát Góc của con (Cần PIN)</button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               3.3 TEACHER WORKSPACE
+               ========================================== -->
+          <div id="workspace-teacher" class="workspace-pane hidden" style="padding: 16px;">
+            <div class="classroom-profile-card">
+              <h3 id="teacher-class-name" style="font-size: 1.15rem;">English Starters A1</h3>
+              <p id="teacher-class-code" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom:10px;">Mã lớp: ENGSTARTER</p>
+              
+              <!-- Link student via link code -->
+              <div style="border-top:1.5px dashed var(--border-color); padding-top:10px; margin-top:5px; text-align:left;">
+                <label style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">Liên kết học sinh mới:</label>
+                <div class="form-row mt-5">
+                  <input type="text" id="teacher-link-code-input" class="form-control" placeholder="Nhập mã (e.g. MINH-1234)" style="padding:6px 10px; font-size:0.8rem;">
+                  <button class="btn btn-sm btn-primary" onclick="submitLinkStudent()" style="white-space:nowrap; padding:6px 12px; font-size:0.75rem;"><i class="fa-solid fa-plus"></i> Kết nối</button>
+                </div>
+              </div>
+
+              <button class="btn btn-sm btn-gradient btn-block mt-10" onclick="openAssignClassQuestModal()" style="font-size:0.8rem; box-shadow:none;"><i class="fa-solid fa-paper-plane"></i> Giao bài cả lớp</button>
+            </div>
+
+            <main class="workspace-content mt-15" style="padding:0; overflow-y:auto;">
+              <div class="section-card" style="padding:15px; border-radius:var(--radius-sm);">
+                <h4 class="card-title mb-10" style="font-size:1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 8px;">Danh sách học sinh</h4>
+                
+                <table class="students-table" style="font-size:0.85rem; width:100%;">
+                  <thead>
+                    <tr>
+                      <th style="padding:6px; font-size:0.8rem;">Học sinh</th>
+                      <th style="padding:6px; font-size:0.8rem; text-align:center;">Sao</th>
+                      <th style="padding:6px; font-size:0.8rem; text-align:center;">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teacher-students-list"></tbody>
+                </table>
+              </div>
+            </main>
+          </div>
+        </div>
+
+      </div> <!-- End Phone Screen Content -->
+
+      <!-- Home indicator bar at the bottom -->
+      <div class="phone-home-indicator"></div>
+
+    </div> <!-- End Phone Mockup -->
+  </div> <!-- End Phone Container -->
+
+  <!-- ==========================================
+       MODALS & DIALOGS
+       ========================================== -->
+
+  <!-- 1. Assign Quest Modal (Parent) -->
+  <div id="assign-quest-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500">
+      <button class="close-modal-btn" onclick="closeAssignQuestModal()">&times;</button>
+      <h3 style="color: var(--primary); font-size:1.15rem; margin-bottom: 10px;">Giao Quest mới</h3>
+      
+      <div class="form-group">
+        <label style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Chọn từ thư viện:</label>
+        <select id="library-quest-select" class="form-control" onchange="onLibraryQuestChange()" style="padding:8px 10px; font-size:0.85rem;">
+        </select>
+      </div>
+
+      <div class="divider" style="margin:10px 0;"><span>Hoặc soạn mới</span></div>
+
+      <div class="form-group">
+        <input type="text" id="custom-quest-title" class="form-control" placeholder="Tên nhiệm vụ" style="padding:8px 10px; font-size:0.85rem;">
+      </div>
+      
+      <div class="form-group">
+        <textarea id="custom-quest-desc" class="form-control" placeholder="Mô tả nhiệm vụ..." rows="2" style="padding:8px 10px; font-size:0.85rem;"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-6">
+          <select id="custom-quest-category" class="form-control" style="padding:8px 10px; font-size:0.85rem;">
+            <option value="Việc nhà">Việc nhà</option>
+            <option value="Học tập">Học tập</option>
+            <option value="Kỹ năng">Kỹ năng</option>
+            <option value="Sức khỏe">Sức khỏe</option>
+            <option value="Tự lập">Tự lập</option>
+          </select>
+        </div>
+        <div class="form-group col-6">
+          <input type="number" id="custom-quest-points" class="form-control" value="10" placeholder="Điểm" style="padding:8px 10px; font-size:0.85rem;">
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block mt-10" onclick="submitAssignQuest()" style="padding:10px;">Giao việc</button>
+    </div>
+  </div>
+
+  <!-- 2. Create Reward Modal (Parent) -->
+  <div id="create-reward-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500">
+      <button class="close-modal-btn" onclick="closeCreateRewardModal()">&times;</button>
+      <h3 style="color: var(--primary); font-size:1.15rem; margin-bottom: 10px;">Tạo phần thưởng</h3>
+      
+      <div class="form-group">
+        <input type="text" id="reward-title-input" class="form-control" placeholder="Tên món quà (Ví dụ: Đi công viên)" style="padding:8px 10px; font-size:0.85rem;">
+      </div>
+
+      <div class="form-group">
+        <select id="reward-category-input" class="form-control" style="padding:8px 10px; font-size:0.85rem;">
+          <option value="Trải nghiệm">Trải nghiệm</option>
+          <option value="Học tập">Học tập</option>
+          <option value="Vật chất">Vật chất</option>
+          <option value="Gia đình">Gia đình</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label style="font-size:0.8rem; margin-bottom: 4px;">Điểm nỗ lực cần:</label>
+        <input type="number" id="reward-points-input" class="form-control" value="50" style="padding:8px 10px; font-size:0.85rem;">
+      </div>
+
+      <button class="btn btn-primary btn-block mt-10" onclick="submitCreateReward()" style="padding:10px;">Thêm quà</button>
+    </div>
+  </div>
+
+  <!-- 3. Submit Quest Proof Modal (Kid) -->
+  <div id="submit-proof-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500 text-center" style="padding: 16px;">
+      <button class="close-modal-btn" onclick="closeSubmitProofModal()">&times;</button>
+      <h3 style="color: var(--primary); font-size:1.15rem; margin-bottom: 5px;">Hoàn thành Quest!</h3>
+      <p id="proof-quest-title" class="text-orange text-bold mt-5" style="font-size:0.9rem;">Tên quest</p>
+      
+      <div class="proof-upload-box mt-10" onclick="simulatePhotoUpload()" style="padding: 15px 10px; border-width: 2px;">
+        <div id="proof-photo-placeholder">
+          <i class="fa-solid fa-camera camera-upload-icon" style="font-size:1.6rem; margin-bottom:4px;"></i>
+          <p style="font-size:0.75rem; font-weight:700;">Chạm để chụp ảnh hoàn thành</p>
+        </div>
+        <div id="proof-photo-preview" class="hidden">
+          <div class="simulated-photo" style="font-size:0.8rem;">
+            <i class="fa-solid fa-circle-check text-success" style="font-size:1.6rem; margin-bottom:4px;"></i>
+            <span>Đã chụp ảnh kết quả</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group mt-10">
+        <input type="text" id="proof-notes" class="form-control" placeholder="Gửi lời nhắn cho bố mẹ..." style="padding:8px 12px; font-size:0.85rem;">
+      </div>
+
+      <button class="btn btn-primary btn-block mt-10" onclick="submitQuestWithProof()" style="padding:10px;">Gửi báo cáo</button>
+    </div>
+  </div>
+
+  <!-- 4. Review Submission Modal (Parent) -->
+  <div id="review-submission-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500" style="padding: 20px;">
+      <button class="close-modal-btn" onclick="closeReviewSubmissionModal()">&times;</button>
+      <h3 style="color: var(--primary); font-size:1.15rem; margin-bottom: 10px;">Duyệt nhiệm vụ</h3>
+      
+      <div class="review-details mt-10" style="font-size:0.85rem; line-height: 1.3;">
+        <p><strong>Nhiệm vụ:</strong> <span id="review-quest-title" class="text-indigo">...</span></p>
+        <p><strong>Điểm thưởng:</strong> <span id="review-quest-points" class="badge bg-purple">10đ</span></p>
+        <p><strong>Con nhắn:</strong> <em id="review-quest-notes">...</em></p>
+      </div>
+
+      <div class="review-photo-proof mt-10">
+        <div class="simulated-photo-view" style="padding:8px; font-size:0.8rem;">
+          <i class="fa-solid fa-circle-check text-success"></i>
+          <span>Ảnh kiểm chứng đính kèm</span>
+        </div>
+      </div>
+
+      <div class="form-group mt-10">
+        <input type="text" id="review-feedback" class="form-control" placeholder="Động viên con: Giỏi lắm con yêu!" style="padding:8px 10px; font-size:0.85rem;">
+      </div>
+
+      <div class="form-row mt-10">
+        <div class="col-6">
+          <button class="btn btn-outline btn-block" onclick="submitReviewAction('reject')" style="padding:8px; font-size: 0.85rem;"><i class="fa-solid fa-xmark text-red"></i> Từ chối</button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-primary btn-block" onclick="submitReviewAction('approve')" style="padding:8px; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Duyệt + Điểm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Assign Classroom Quest Modal (Teacher) -->
+  <div id="assign-class-quest-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500">
+      <button class="close-modal-btn" onclick="closeAssignClassQuestModal()">&times;</button>
+      <h3 style="color: var(--primary); font-size:1.15rem; margin-bottom: 10px;">Giao bài cả lớp</h3>
+      
+      <div class="form-group">
+        <select id="teacher-quest-select" class="form-control" style="padding:8px 10px; font-size:0.85rem;">
+        </select>
+      </div>
+
+      <button class="btn btn-primary btn-block mt-15" onclick="submitAssignClassQuest()" style="padding:10px;">Giao bài tập</button>
+    </div>
+  </div>
+
+  <!-- 6. Kiosk Exit Verification Overlay -->
+  <div id="kiosk-exit-modal" class="modal-overlay hidden">
+    <div class="modal-content max-w-500 text-center" style="padding:22px;">
+      <h3 class="text-orange" style="font-size:1.2rem; margin-bottom:8px;"><i class="fa-solid fa-lock"></i> Xác thực Phụ huynh</h3>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">Vui lòng nhập mã PIN hoặc mật khẩu đăng nhập để thoát chế độ Kiosk Mode.</p>
+      
+      <div class="form-group">
+        <input type="password" id="kiosk-exit-input" class="form-control" placeholder="Mã PIN (e.g. 1234) hoặc Mật khẩu" style="text-align:center; padding:10px; font-size:1.05rem;">
+      </div>
+
+      <div class="form-row mt-15">
+        <div class="col-6">
+          <button class="btn btn-outline btn-block" onclick="closeKioskExit()" style="padding:8px; font-size:0.85rem;">Hủy</button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-primary btn-block" onclick="submitKioskExit()" style="padding:8px; font-size:0.85rem;">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frontend Logic File -->
+  <script src="app.js"></script>
+</body>
+</html>

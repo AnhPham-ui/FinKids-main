@@ -1,0 +1,1044 @@
+/* ==========================================================================
+   DESIGN SYSTEM - SMART KID VN CARTOON VERSION (ORANGE & FOX THEME)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+.hidden {
+  display: none !important;
+}
+
+:root {
+  /* Color Palette (Orange and Warm Cream Theme) */
+  --bg-main: #fffbf7; /* Warm light cream */
+  --bg-card: #ffffff; /* Clean white card */
+  --bg-card-hover: #fffefe;
+  --border-color: #ffe6d3; /* Soft peach border */
+  --border-hover: #ffb884;
+  
+  --text-primary: #3d2f26; /* Deep warm brown-gray for high contrast readability */
+  --text-secondary: #705d53;
+  --text-muted: #9e8b80;
+  
+  /* Brand Gradients & Accents */
+  --primary: #ff6b00; /* Fox Orange */
+  --primary-glow: rgba(255, 107, 0, 0.2);
+  --primary-gradient: linear-gradient(135deg, #ff8c3a 0%, #ff5c00 100%);
+  --secondary-gradient: linear-gradient(135deg, #ffb884 0%, #ff6b00 100%);
+  
+  /* Cartoon Accents */
+  --color-success: #2ec4b6; /* Minty Green */
+  --success-gradient: linear-gradient(135deg, #4ef2e2 0%, #06b6d4 100%);
+  --color-warning: #ffb703; /* Bright Yellow */
+  --color-danger: #ff5964; /* Coral Red */
+  --color-info: #3a86c8; /* Sky Blue */
+  --color-purple: #9b5de5; /* Bubblegum Purple */
+  
+  --gold-gradient: linear-gradient(135deg, #ffca3a 0%, #e3a600 100%);
+  
+  /* Typography */
+  --font-display: 'Fredoka', 'Nunito', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  
+  /* Layout Options */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition-smooth: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Cartoon Shadow */
+  --shadow-card: 0 6px 20px rgba(255, 107, 0, 0.03);
+  --shadow-hover: 0 10px 25px rgba(255, 107, 0, 0.06);
+}
+
+/* ==========================================================================
+   BASE & RESET STYLES (Configured to center the phone frame)
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: #f5e8dd; /* Desktop backdrop */
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.35;
+  overflow: hidden; /* Hide desktop scrollbars */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(circle at 15% 20%, rgba(255, 107, 0, 0.08) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 80%, rgba(255, 184, 132, 0.1) 0%, transparent 45%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #2b1f17;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   PHONE WRAPPER STYLING
+   ========================================================================== */
+
+.phone-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  padding: 10px;
+}
+
+.phone-mockup {
+  position: relative;
+  width: 390px; /* Exact standard phone viewport */
+  height: 820px;
+  max-height: 96vh;
+  background: white;
+  border: 10px solid #231912;
+  border-radius: 44px;
+  box-shadow: 0 25px 60px rgba(43, 31, 23, 0.3), 
+              0 0 0 3px rgba(43, 31, 23, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Virtual Notch */
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 24px;
+  background: #231912;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  z-index: 1000;
+}
+
+/* Status Bar */
+.phone-status-bar {
+  height: 34px;
+  padding: 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #2b1f17;
+  background: white;
+  z-index: 999;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.phone-status-icons {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Screen Content Area (Everything scrolls inside) */
+.phone-screen-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-screen-content::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-screen-content::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 99px;
+}
+
+/* Phone Home Indicator Bar */
+.phone-home-indicator {
+  height: 14px;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 999;
+}
+
+.phone-home-indicator::after {
+  content: '';
+  width: 100px;
+  height: 4px;
+  background: #231912;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   1. SINGLE SCREEN ONBOARDING LANDING VIEW (No scroll layout)
+   ========================================================================== */
+
+.landing-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  overflow: hidden; /* Lock viewport */
+  background-image: radial-gradient(circle at 10% 15%, rgba(255, 107, 0, 0.05) 0%, transparent 35%);
+}
+
+.landing-header {
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-color);
+  background: white;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.landing-main-layout {
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1;
+}
+
+/* Fox Mascot row */
+.hero-mascot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff5ed;
+  border: 2px solid rgba(255, 107, 0, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.mascot-fox-full {
+  animation: float 4s ease-in-out infinite;
+}
+
+.mascot-speech-small {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+/* Welcome Block */
+.welcome-text-block {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.welcome-text-block h2 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: #2b1f17;
+  margin-bottom: 4px;
+}
+
+.welcome-text-block p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* Role Selector Grid (3 columns matching mockup) */
+.role-selection-section {
+  margin-top: 5px;
+}
+
+.role-question {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+/* Compact Feature Card (Tappable Role Selection) */
+.feature-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+
+.role-avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+}
+
+.bg-light-orange { background: #fff0e4; }
+.bg-light-yellow { background: #fffbeb; }
+.bg-light-green { background: #ecfdf5; }
+
+.icon-orange { color: var(--primary); font-size: 1.15rem; }
+.icon-yellow { color: #d97706; font-size: 1.25rem; }
+.icon-green { color: var(--color-success); font-size: 1.15rem; }
+
+.role-card-title {
+  font-size: 0.85rem;
+  font-family: var(--font-display);
+  margin-bottom: 2px;
+}
+
+.role-card-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.role-bullets {
+  list-style: none;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 2px;
+  text-align: left;
+  border-top: 1px solid var(--border-color);
+  padding-top: 6px;
+}
+
+.role-bullets li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.role-bullets li i {
+  color: var(--text-muted);
+  font-size: 0.55rem;
+}
+
+/* Selected Role State Layout (Highlighting) */
+.feature-card.selected {
+  border-color: var(--primary);
+  background: #fff8f2;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.feature-card.selected .role-bullets li i {
+  color: var(--primary);
+}
+
+.selection-check-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 0.95rem;
+  color: var(--primary);
+  background: white;
+  border-radius: 50%;
+  line-height: 1;
+  display: none; /* Hidden by default */
+  box-shadow: 0 2px 6px rgba(255, 107, 0, 0.25);
+}
+
+.feature-card.selected .selection-check-badge {
+  display: block; /* Show check badge when selected */
+}
+
+.text-yellow-dark { color: #d97706; }
+.text-green-dark { color: var(--color-success); }
+
+/* Pricing carousel hidden in mobile landing */
+.landing-pricing {
+  display: none; /* Hide pricing on single screen mock to fit height constraints */
+}
+
+/* Fixed Onboarding Footer (Vibrant single screen) */
+.landing-footer-fixed {
+  padding: 12px 14px 16px;
+  background: #fff8f2;
+  border-top: 2px solid var(--border-color);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.mt-8 { margin-top: 8px; }
+
+.security-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.security-note i {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   BUTTONS & INPUT LAYOUTS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 0px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-display);
+  border: 2px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 4px 0px #b84300;
+}
+.btn-primary:hover { transform: translateY(1px); box-shadow: 0 3px 0px #b84300; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 0px 0px #b84300; }
+
+.btn-gradient {
+  background: linear-gradient(135deg, #ff8c3a 0%, #ff5c00 100%);
+  color: white;
+  box-shadow: 0 4px 0px #b84300;
+}
+.btn-gradient:hover { transform: translateY(1px); box-shadow: 0 3px 0px #b84300; }
+.btn-gradient:active { transform: translateY(3px); box-shadow: 0 0px 0px #b84300; }
+
+.btn-outline {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--border-color);
+  box-shadow: 0 3px 0px var(--border-color);
+}
+.btn-outline:active { transform: translateY(3px); box-shadow: 0 0px 0px transparent; }
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff0e4;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  background: #fdfaf6;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+.form-control:focus { border-color: var(--primary); background: white; outline: none; }
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.col-6 {
+  flex: 0 0 calc(50% - 5px);
+}
+
+/* ==========================================================================
+   MODALS / OVERLAYS (Fitted to phone bounds)
+   ========================================================================== */
+
+.modal-overlay {
+  position: absolute; /* Lock overlays inside phone mock casing */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(43, 31, 23, 0.45);
+  backdrop-filter: blur(5px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  opacity: 1;
+  transition: var(--transition-smooth);
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(43, 31, 23, 0.15);
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.8rem;
+  color: var(--text-muted);
+  background: transparent;
+}
+.close-modal-btn:hover { color: var(--primary); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 14px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 2px solid var(--border-color);
+}
+.divider span { padding: 0 8px; }
+
+.role-selector-container-small {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   APP HEADER & SHELL VIEW LAYOUT
+   ========================================================================== */
+
+.app-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-main);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: white;
+  border-bottom: 2px solid var(--border-color);
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.workspace-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: calc(100% - 48px);
+  position: relative;
+}
+
+.workspace-content {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  padding-bottom: 74px; /* Space for parent bottom navigation bar */
+}
+
+/* ==========================================================================
+   3.1 PARENT WORKSPACE
+   ========================================================================== */
+
+.parent-child-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #fff8f2;
+  border-bottom: 2px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.child-profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.child-icon-avatar {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.points-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  color: #c28800;
+  background: #fff9e6;
+  border: 1px solid #ffe699;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+}
+
+/* Parent Bottom Tab Navigation */
+.parent-bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: white;
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 900;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.02);
+}
+
+.bottom-nav-item {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 30%;
+  padding: 4px 0;
+}
+
+.bottom-nav-item i {
+  font-size: 1.15rem;
+}
+
+.bottom-nav-item.active {
+  color: var(--primary);
+}
+
+/* Cards & Lists (Mobile size) */
+.section-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+}
+
+/* Cards Grids */
+.quests-grid, .rewards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Individual Quest Card */
+.quest-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.quest-category-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 99px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.quest-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: #2b1f17;
+}
+
+.quest-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.quest-points {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-weight: 800;
+  color: var(--color-success);
+  font-size: 0.95rem;
+}
+
+.quest-status-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+/* Reward Catalog Items */
+.reward-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.reward-points-required {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ca8a04;
+  margin-bottom: 2px;
+}
+
+.reward-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Reports */
+.report-grid-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.chart-container {
+  height: 160px;
+  position: relative;
+}
+
+.report-stats-brief {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stat-box {
+  flex: 1;
+  background: #fffaf5;
+  border-radius: var(--radius-sm);
+  padding: 8px 2px;
+  text-align: center;
+  border: 2px solid var(--border-color);
+}
+.stat-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+.stat-lbl { font-size: 0.7rem; color: var(--text-secondary); font-weight: 700; }
+
+.ai-header { gap: 10px; padding-bottom: 10px; }
+.ai-logo { font-size: 1.6rem; }
+.ai-box { padding: 10px; font-size: 0.8rem; }
+.ai-box-title { font-size: 0.8rem; margin-bottom: 4px; }
+
+/* ==========================================================================
+   3.2 KID WORKSPACE (Gamified Orange Fox UI)
+   ========================================================================== */
+
+.pin-shield {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fffbf7;
+  z-index: 950;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.pin-box {
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+}
+
+.shield-icon { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; }
+.pin-display { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
+.pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-color); }
+.pin-dot.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 8px var(--primary); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-btn {
+  width: 48px; height: 48px; border-radius: 50%; background: #fff8f2; border: 2px solid var(--border-color);
+  color: var(--text-primary); font-size: 1.2rem; font-weight: 800; font-family: var(--font-display);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto;
+  box-shadow: 0 3px 0px var(--border-color);
+}
+.pin-btn:active { transform: translateY(3px); box-shadow: 0 0px 0px transparent; }
+
+/* Kid Dashboard */
+.kid-dashboard-view {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  height: 100%;
+  padding-bottom: 15px;
+}
+
+.kid-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kid-mascot-card {
+  background: #fff5ed;
+  border: 2px solid rgba(255, 107, 0, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.mascot-speech {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background: white;
+  line-height: 1.25;
+}
+.mascot-speech::after {
+  width: 8px; height: 8px; left: -5px;
+  border-left: 1.5px solid var(--border-color);
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+.kid-points-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.points-val { font-size: 1.7rem; }
+.points-lbl { font-size: 0.75rem; }
+
+.target-reward-progress-box { border-top: 2px solid var(--border-color); padding-top: 6px; }
+.target-lbl { font-size: 0.75rem; }
+.progress-bar-bg { height: 8px; }
+.progress-percent { font-size: 0.7rem; margin-top: 1px; }
+
+/* Kid Tabs */
+.kid-nav-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border-color);
+}
+.kid-tab-btn { font-size: 0.95rem; padding: 4px 10px; border-bottom-width: 2.5px; }
+.kid-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.kid-quests-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.kid-quest-card { border-radius: var(--radius-sm); padding: 12px; border-width: 2px; }
+
+/* Badges Showcase */
+.badges-showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.badge-item { padding: 10px 4px; border-radius: var(--radius-sm); border-width: 2px; }
+.badge-icon { width: 34px; height: 34px; font-size: 1.05rem; margin-bottom: 4px; }
+.badge-item h4 { font-size: 0.7rem; }
+
+/* ==========================================================================
+   3.3 TEACHER WORKSPACE
+   ========================================================================== */
+
+.classroom-profile-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.students-table th, .students-table td {
+  padding: 8px 6px;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION COMPONENT
+   ========================================================================== */
+
+.toast-container {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toast {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  border-width: 2px;
+  min-width: auto;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIBILITY
+   ========================================================================== */
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(0.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Native Screen override (Full screens on real phones) */
+@media (max-width: 480px) {
+  html, body {
+    background-color: var(--bg-main);
+    display: block;
+    overflow: auto;
+    height: auto;
+  }
+  .phone-container {
+    padding: 0;
+    height: auto;
+  }
+  .phone-mockup {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    aspect-ratio: auto;
+  }
+  .phone-notch {
+    display: none;
+  }
+  .phone-status-bar {
+    display: none;
+  }
+  .phone-home-indicator {
+    display: none;
+  }
+}
